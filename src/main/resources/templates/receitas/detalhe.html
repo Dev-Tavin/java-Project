@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${receita.titulo})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('receitas')}"></header>
+<main class="estreito" th:object="${receita}">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="cabecalho">
+        <div>
+            <span class="tag" th:text="*{categoria}"></span>
+            <span th:if="*{geradaPorIa}" class="tag ia">✨ Criada pela IA</span>
+            <h1 th:text="*{titulo}"></h1>
+            <p class="subtitulo" th:text="*{descricao}"></p>
+            <div class="meta">
+                <span th:if="*{tempoPreparoMin}" th:text="'⏱ ' + *{tempoPreparoMin} + ' min'"></span>
+                <span th:if="*{porcoes}" th:text="'🍽 ' + *{porcoes} + ' porções'"></span>
+            </div>
+        </div>
+        <div class="acoes">
+            <form method="post" th:action="@{/receitas/{id}/favorita(id=*{id})}">
+                <button class="btn" type="submit" th:text="*{favorita} ? '★ Favorita' : '☆ Favoritar'"></button>
+            </form>
+            <a class="btn" th:href="@{/receitas/{id}/editar(id=*{id})}">Editar</a>
+            <form method="post" th:action="@{/receitas/{id}/excluir(id=*{id})}"
+                  onsubmit="return confirm('Excluir esta receita?')">
+                <button class="btn perigo" type="submit">Excluir</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="colunas">
+        <section class="painel">
+            <h2>Ingredientes</h2>
+            <ul><li th:each="i : *{listaIngredientes}" th:text="${i}"></li></ul>
+        </section>
+        <section class="painel">
+            <h2>Modo de preparo</h2>
+            <p class="texto" th:text="*{modoPreparo}"></p>
+        </section>
+    </div>
+
+    <section class="painel ia-painel" id="dicas">
+        <div class="cabecalho">
+            <h2>✨ Dicas e variações do Chef IA</h2>
+            <form method="post" th:action="@{/receitas/{id}/dicas(id=*{id})}" data-ia>
+                <button class="btn ia" type="submit" th:text="*{sugestoesIa} ? 'Gerar novamente' : 'Pedir dicas'"></button>
+            </form>
+        </div>
+        <p class="texto" th:if="*{sugestoesIa}" th:text="*{sugestoesIa}"></p>
+        <p class="vazio" th:unless="*{sugestoesIa}">Peça ao Chef IA dicas, substituições, variações e harmonizações para esta receita.</p>
+    </section>
+
+    <section class="painel ia-painel" id="nutricao">
+        <div class="cabecalho">
+            <h2>✨ Informação nutricional estimada</h2>
+            <form method="post" th:action="@{/receitas/{id}/nutricao(id=*{id})}" data-ia>
+                <button class="btn ia" type="submit" th:text="*{temNutricao} ? 'Recalcular' : 'Calcular com IA'"></button>
+            </form>
+        </div>
+        <div th:if="*{temNutricao}">
+            <div class="nutri">
+                <div><strong th:text="*{kcalPorcao}"></strong><span>kcal</span></div>
+                <div><strong th:text="${#numbers.formatDecimal(receita.proteinasG ?: 0, 1, 1)} + ' g'"></strong><span>proteínas</span></div>
+                <div><strong th:text="${#numbers.formatDecimal(receita.carboidratosG ?: 0, 1, 1)} + ' g'"></strong><span>carboidratos</span></div>
+                <div><strong th:text="${#numbers.formatDecimal(receita.gordurasG ?: 0, 1, 1)} + ' g'"></strong><span>gorduras</span></div>
+            </div>
+            <p class="texto pequeno" th:text="*{observacoesNutricionais}"></p>
+            <p class="pequeno">Valores por porção, estimados por IA. Não substituem orientação de um nutricionista.</p>
+        </div>
+        <p class="vazio" th:unless="*{temNutricao}">Calcule uma estimativa de calorias e macronutrientes por porção.</p>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: carregando}"></div>
+</body>
+</html>

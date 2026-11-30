@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gerar receita com IA')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('gerar')}"></header>
+<main class="estreito">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>✨ Gerar receita com IA</h1>
+    <p class="subtitulo">Diga o que você tem na geladeira e o Chef IA cria uma receita para você.</p>
+
+    <form class="formulario" method="post" th:action="@{/receitas/gerar}" th:object="${pedido}" data-ia>
+        <label>Ingredientes que você tem
+            <textarea th:field="*{ingredientes}" rows="4"
+                      placeholder="Ex.: 2 ovos, meia abobrinha, queijo minas, tomate, arroz cozido"></textarea>
+        </label>
+        <label>Restrições ou preferências
+            <input type="text" th:field="*{restricoes}" placeholder="Ex.: sem glúten, pouco óleo, para criança">
+        </label>
+        <div class="linha">
+            <label>Categoria
+                <select th:field="*{categoria}">
+                    <option value="">Qualquer</option>
+                    <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+                </select>
+            </label>
+            <label>Tempo máximo (min)
+                <input type="number" th:field="*{tempoMaximoMin}" min="5">
+            </label>
+            <label>Porções
+                <input type="number" th:field="*{porcoes}" min="1" max="50">
+            </label>
+        </div>
+        <div class="acoes">
+            <button class="btn ia" type="submit">✨ Criar receita</button>
+        </div>
+    </form>
+</main>
+<div th:replace="~{fragments/layout :: carregando}"></div>
+</body>
+</html>

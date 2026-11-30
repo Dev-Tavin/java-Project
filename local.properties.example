@@ -1,0 +1,4 @@
+# Copie este arquivo para "local.properties" (que esta no .gitignore) e coloque sua chave.
+# Chave gratuita: https://aistudio.google.com/apikey
+# Alternativa: defina a variavel de ambiente GEMINI_API_KEY.
+spring.ai.google.genai.api-key=COLOQUE_SUA_CHAVE_AQUI

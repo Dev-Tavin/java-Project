@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${receita.id == null} ? 'Nova receita' : 'Editar receita')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav(${receita.geradaPorIa and receita.id == null} ? 'gerar' : 'nova')}"></header>
+<main class="estreito">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1 th:text="${receita.id == null} ? 'Nova receita' : 'Editar receita'"></h1>
+
+    <form class="formulario" method="post" th:action="@{/receitas/salvar}" th:object="${receita}">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{geradaPorIa}">
+
+        <label>Título
+            <input type="text" th:field="*{titulo}" maxlength="150">
+            <small class="erro-campo" th:errors="*{titulo}"></small>
+        </label>
+
+        <label>Descrição
+            <input type="text" th:field="*{descricao}" maxlength="500">
+        </label>
+
+        <div class="linha">
+            <label>Categoria
+                <select th:field="*{categoria}">
+                    <option value="">Selecione…</option>
+                    <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+                </select>
+                <small class="erro-campo" th:errors="*{categoria}"></small>
+            </label>
+            <label>Tempo (min)
+                <input type="number" th:field="*{tempoPreparoMin}" min="1">
+                <small class="erro-campo" th:errors="*{tempoPreparoMin}"></small>
+            </label>
+            <label>Porções
+                <input type="number" th:field="*{porcoes}" min="1">
+                <small class="erro-campo" th:errors="*{porcoes}"></small>
+            </label>
+        </div>
+
+        <label>Ingredientes <small>(um por linha)</small>
+            <textarea th:field="*{ingredientes}" rows="8"></textarea>
+            <small class="erro-campo" th:errors="*{ingredientes}"></small>
+        </label>
+
+        <label>Modo de preparo <small>(um passo por linha)</small>
+            <textarea th:field="*{modoPreparo}" rows="8"></textarea>
+            <small class="erro-campo" th:errors="*{modoPreparo}"></small>
+        </label>
+
+        <label class="check"><input type="checkbox" th:field="*{favorita}"> Marcar como favorita</label>
+
+        <div class="acoes">
+            <button class="btn primario" type="submit">Salvar</button>
+            <a class="btn" th:href="${receita.id == null} ? @{/receitas} : @{/receitas/{id}(id=${receita.id})}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

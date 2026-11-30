@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Chef IA'">Chef IA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:fragment="nav(ativo)" class="topo">
+    <a class="marca" th:href="@{/receitas}">🍳 Chef IA</a>
+    <nav>
+        <a th:href="@{/receitas}" th:classappend="${ativo == 'receitas'} ? 'ativo'">Minhas receitas</a>
+        <a th:href="@{/receitas/nova}" th:classappend="${ativo == 'nova'} ? 'ativo'">Nova receita</a>
+        <a th:href="@{/receitas/gerar}" th:classappend="${ativo == 'gerar'} ? 'ativo'">✨ Gerar com IA</a>
+        <a th:href="@{/chat}" th:classappend="${ativo == 'chat'} ? 'ativo'">💬 Pergunte ao Chef</a>
+    </nav>
+</header>
+
+<div th:fragment="mensagens">
+    <div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}"></div>
+    <div class="alerta info" th:if="${info}" th:text="${info}"></div>
+    <div class="alerta erro" th:if="${erro}" th:text="${erro}"></div>
+</div>
+
+<div th:fragment="carregando">
+    <div id="carregando" class="carregando" hidden>
+        <div class="caixa-carregando">
+            <div class="spinner"></div>
+            <p>O Chef IA está pensando…<br><small>isso pode levar alguns segundos</small></p>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('form[data-ia]').forEach(f =>
+            f.addEventListener('submit', () => {
+                document.getElementById('carregando').hidden = false;
+                setTimeout(() => f.querySelectorAll('button').forEach(b => b.disabled = true), 0);
+            }));
+    </script>
+</div>
+
+</body>
+</html>

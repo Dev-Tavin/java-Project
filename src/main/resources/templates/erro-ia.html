@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erro na IA')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('')}"></header>
+<main class="estreito">
+    <h1>😕 O Chef IA não conseguiu responder</h1>
+    <div class="alerta erro" th:text="${mensagem}"></div>
+    <a class="btn" href="javascript:history.back()">Voltar</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minhas receitas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('receitas')}"></header>
+<main>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="cabecalho">
+        <h1>Minhas receitas</h1>
+        <a class="btn ia" th:href="@{/receitas/gerar}">✨ Gerar receita com IA</a>
+    </div>
+
+    <form class="filtros" method="get" th:action="@{/receitas}">
+        <input type="search" name="q" th:value="${q}" placeholder="Buscar por nome ou ingrediente…">
+        <select name="categoria">
+            <option value="">Todas as categorias</option>
+            <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"
+                    th:selected="${c == categoriaSel}"></option>
+        </select>
+        <label class="check"><input type="checkbox" name="favoritas" value="true" th:checked="${favoritas}"> Só favoritas</label>
+        <button class="btn" type="submit">Filtrar</button>
+    </form>
+
+    <p class="vazio" th:if="${#lists.isEmpty(receitas)}">
+        Nenhuma receita encontrada. Que tal <a th:href="@{/receitas/gerar}">pedir uma para o Chef IA</a>?
+    </p>
+
+    <div class="grade">
+        <a class="card" th:each="r : ${receitas}" th:href="@{/receitas/{id}(id=${r.id})}">
+            <div class="card-topo">
+                <span class="tag" th:text="${r.categoria}"></span>
+                <span th:if="${r.favorita}" title="Favorita">⭐</span>
+            </div>
+            <h3 th:text="${r.titulo}"></h3>
+            <p class="desc" th:text="${r.descricao}"></p>
+            <div class="meta">
+                <span th:if="${r.tempoPreparoMin}" th:text="'⏱ ' + ${r.tempoPreparoMin} + ' min'"></span>
+                <span th:if="${r.porcoes}" th:text="'🍽 ' + ${r.porcoes} + ' porções'"></span>
+                <span th:if="${r.geradaPorIa}" class="tag ia">✨ IA</span>
+            </div>
+        </a>
+    </div>
+</main>
+</body>
+</html>

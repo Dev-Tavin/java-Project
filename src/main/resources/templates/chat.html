@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pergunte ao Chef')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('chat')}"></header>
+<main class="estreito">
+    <div class="cabecalho">
+        <div>
+            <h1>💬 Pergunte ao Chef</h1>
+            <p class="subtitulo">Tire dúvidas de cozinha. O Chef IA também consulta as receitas que você salvou.</p>
+        </div>
+        <form method="post" th:action="@{/chat/limpar}" th:if="${!#lists.isEmpty(mensagens)}">
+            <button class="btn" type="submit">Limpar conversa</button>
+        </form>
+    </div>
+
+    <div class="chat">
+        <div class="vazio" th:if="${#lists.isEmpty(mensagens)}">
+            Experimente: “O que posso fazer com as minhas receitas em menos de 30 minutos?”
+            ou “Como substituir ovo em bolo?”
+        </div>
+        <div th:each="m : ${mensagens}" class="balao" th:classappend="${m.doUsuario} ? 'usuario' : 'chef'">
+            <span class="autor" th:text="${m.doUsuario} ? 'Você' : '🍳 Chef IA'"></span>
+            <p class="texto" th:text="${m.conteudo}"></p>
+        </div>
+        <div id="fim"></div>
+    </div>
+
+    <form class="enviar" method="post" th:action="@{/chat}" data-ia>
+        <input type="text" name="pergunta" placeholder="Digite sua pergunta…" required autofocus autocomplete="off">
+        <button class="btn ia" type="submit">Enviar</button>
+    </form>
+</main>
+<div th:replace="~{fragments/layout :: carregando}"></div>
+</body>
+</html>
